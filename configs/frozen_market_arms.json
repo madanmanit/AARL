@@ -1,0 +1,473 @@
+{
+  "fixed_nonorth": {
+    "augmentation": {
+      "horizontal_flip_p": 0.5,
+      "pad": 10,
+      "random_erasing_p": 0.5,
+      "random_erasing_ratio": [
+        0.3,
+        3.3
+      ],
+      "random_erasing_scale": [
+        0.02,
+        0.4
+      ],
+      "rotation_deg": 0
+    },
+    "dataset": {
+      "name": "market1501",
+      "protocol": "auto",
+      "root": "SET_BY_COMMAND_LINE"
+    },
+    "eval": {
+      "batch_size": 32,
+      "max_rank": 50,
+      "num_workers": 0,
+      "pin_memory": true,
+      "reranking": false
+    },
+    "loss": {
+      "agreement_temperature": 2.0,
+      "label_smoothing": 0.1,
+      "lambda_div": 0.01,
+      "lambda_fused": 1.0,
+      "lambda_gp": 0.1,
+      "lambda_part": 0.25,
+      "lambda_token": 0.5,
+      "triplet": {
+        "margin": 0.3,
+        "type": "margin_batch_hard"
+      }
+    },
+    "model": {
+      "anatomy": {
+        "global_context_aggregation": true,
+        "global_context_refinement": true,
+        "high_resolution": true,
+        "highres_dim": 512,
+        "mask_resize": "legacy",
+        "token_supervision_stop_gradient": true
+      },
+      "backbone": "resnet50",
+      "dropout": 0.1,
+      "ffn_hidden_dim": 2048,
+      "fusion": {
+        "alpha_max": 0.5,
+        "diagnostic_part_scale": 0.25,
+        "global_anchored_residual": true,
+        "init_logit": -4.0,
+        "orthogonalize": false
+      },
+      "global": {
+        "pooling": "gem3",
+        "se": false
+      },
+      "head_dim": 64,
+      "imagenet_pretrained": true,
+      "input_height": 256,
+      "input_width": 128,
+      "min_feature_cells": 1,
+      "name": "aarl_reid",
+      "num_heads": 8,
+      "part_dim": 512,
+      "resnet_variant": "dinov3_vitb16_frozen_p13"
+    },
+    "parser": {
+      "allow_unit_confidence": false,
+      "cache_root": null,
+      "confidence_root": null,
+      "source_schema": "seven_part"
+    },
+    "project": {
+      "name": "AARL-ReID"
+    },
+    "revision_p13": {
+      "arm": "dino_nonorth",
+      "block_indices": [
+        5,
+        11
+      ],
+      "frozen_encoder": false,
+      "pretraining": {
+        "hub_name": "dinov3_vitb16",
+        "source_files": 172,
+        "source_python_sha256": "2b8aa6b99e3a9bc13d2bb92a9b50b67c8606e36da6649c048f7955420a186c5c",
+        "weights_sha256": "73cec8be7427c8655ceced13ce62f6e20a1fa90d1b4d4a550df17a1144081a7c"
+      },
+      "protocol_sha256": "SET_BY_RUN",
+      "scope": "official_train_fixed_final_epoch",
+      "stage": "A1R4",
+      "tail_blocks": 8
+    },
+    "revision_p14": {
+      "reference_results_sha256": "e5cabe2e9f2d10a01b45e42641ce4a2d20abd76454a48bb0035ad93140470d67",
+      "scope": "official_train_fixed_final_epoch",
+      "tail_blocks": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "revision_p15": {
+      "arm": "fixed_nonorth",
+      "fixed_alpha": 0.15,
+      "reference_results_sha256": "ba05b675c82713686549ae095052e8d95bd1166f7f92759d23f95ea0546ee0b4",
+      "scope": "official_train_fixed_final_epoch"
+    },
+    "revision_p16": {
+      "arm": "fixed_nonorth",
+      "epochs": 60,
+      "protocol_sha256": "SET_BY_RUN",
+      "reference_results_sha256": "2533f63da7eac042d3fc62c8a8665ee2dee4ae634fed0eff5bb55f0ea087140d",
+      "scope": "official_train_fixed_final_epoch"
+    },
+    "revision_p18": {
+      "arm": "fixed_nonorth",
+      "epochs": 60,
+      "protocol_sha256": "SET_BY_RUN",
+      "reference_results_sha256": "c6ea4b93fc2ea34e8c51747de5cfdc575b99065d10778609c7fb1812e0479dd5",
+      "scope": "official_train_fixed_final_epoch"
+    },
+    "train": {
+      "amp": true,
+      "deterministic": true,
+      "encoder_lr_scale": 0.1,
+      "epoch_seed_reset": true,
+      "epochs": 60,
+      "gamma": 0.1,
+      "identities_per_batch": 16,
+      "instances_per_identity": 4,
+      "lr": 0.00035,
+      "milestones": [
+        20,
+        36
+      ],
+      "num_workers": 0,
+      "optimizer": "adam",
+      "pin_memory": true,
+      "seed": 2027,
+      "warmup_epochs": 6,
+      "warmup_start_lr": 3.5e-05,
+      "weight_decay": 0.0005
+    }
+  },
+  "fixed_orth": {
+    "augmentation": {
+      "horizontal_flip_p": 0.5,
+      "pad": 10,
+      "random_erasing_p": 0.5,
+      "random_erasing_ratio": [
+        0.3,
+        3.3
+      ],
+      "random_erasing_scale": [
+        0.02,
+        0.4
+      ],
+      "rotation_deg": 0
+    },
+    "dataset": {
+      "name": "market1501",
+      "protocol": "auto",
+      "root": "SET_BY_COMMAND_LINE"
+    },
+    "eval": {
+      "batch_size": 32,
+      "max_rank": 50,
+      "num_workers": 0,
+      "pin_memory": true,
+      "reranking": false
+    },
+    "loss": {
+      "agreement_temperature": 2.0,
+      "label_smoothing": 0.1,
+      "lambda_div": 0.01,
+      "lambda_fused": 1.0,
+      "lambda_gp": 0.1,
+      "lambda_part": 0.25,
+      "lambda_token": 0.5,
+      "triplet": {
+        "margin": 0.3,
+        "type": "margin_batch_hard"
+      }
+    },
+    "model": {
+      "anatomy": {
+        "global_context_aggregation": true,
+        "global_context_refinement": true,
+        "high_resolution": true,
+        "highres_dim": 512,
+        "mask_resize": "legacy",
+        "token_supervision_stop_gradient": true
+      },
+      "backbone": "resnet50",
+      "dropout": 0.1,
+      "ffn_hidden_dim": 2048,
+      "fusion": {
+        "alpha_max": 0.5,
+        "diagnostic_part_scale": 0.25,
+        "global_anchored_residual": true,
+        "init_logit": -4.0,
+        "orthogonalize": true
+      },
+      "global": {
+        "pooling": "gem3",
+        "se": false
+      },
+      "head_dim": 64,
+      "imagenet_pretrained": true,
+      "input_height": 256,
+      "input_width": 128,
+      "min_feature_cells": 1,
+      "name": "aarl_reid",
+      "num_heads": 8,
+      "part_dim": 512,
+      "resnet_variant": "dinov3_vitb16_frozen_p13"
+    },
+    "parser": {
+      "allow_unit_confidence": false,
+      "cache_root": null,
+      "confidence_root": null,
+      "source_schema": "seven_part"
+    },
+    "project": {
+      "name": "AARL-ReID"
+    },
+    "revision_p13": {
+      "arm": "dino_orth",
+      "block_indices": [
+        5,
+        11
+      ],
+      "frozen_encoder": false,
+      "pretraining": {
+        "hub_name": "dinov3_vitb16",
+        "source_files": 172,
+        "source_python_sha256": "2b8aa6b99e3a9bc13d2bb92a9b50b67c8606e36da6649c048f7955420a186c5c",
+        "weights_sha256": "73cec8be7427c8655ceced13ce62f6e20a1fa90d1b4d4a550df17a1144081a7c"
+      },
+      "protocol_sha256": "SET_BY_RUN",
+      "scope": "official_train_fixed_final_epoch",
+      "stage": "A1R4",
+      "tail_blocks": 8
+    },
+    "revision_p14": {
+      "reference_results_sha256": "e5cabe2e9f2d10a01b45e42641ce4a2d20abd76454a48bb0035ad93140470d67",
+      "scope": "official_train_fixed_final_epoch",
+      "tail_blocks": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "revision_p15": {
+      "arm": "fixed_orth",
+      "fixed_alpha": 0.15,
+      "reference_results_sha256": "ba05b675c82713686549ae095052e8d95bd1166f7f92759d23f95ea0546ee0b4",
+      "scope": "official_train_fixed_final_epoch"
+    },
+    "revision_p16": {
+      "arm": "fixed_orth",
+      "epochs": 60,
+      "protocol_sha256": "SET_BY_RUN",
+      "reference_results_sha256": "2533f63da7eac042d3fc62c8a8665ee2dee4ae634fed0eff5bb55f0ea087140d",
+      "scope": "official_train_fixed_final_epoch"
+    },
+    "revision_p18": {
+      "arm": "fixed_orth",
+      "epochs": 60,
+      "protocol_sha256": "SET_BY_RUN",
+      "reference_results_sha256": "c6ea4b93fc2ea34e8c51747de5cfdc575b99065d10778609c7fb1812e0479dd5",
+      "scope": "official_train_fixed_final_epoch"
+    },
+    "train": {
+      "amp": true,
+      "deterministic": true,
+      "encoder_lr_scale": 0.1,
+      "epoch_seed_reset": true,
+      "epochs": 60,
+      "gamma": 0.1,
+      "identities_per_batch": 16,
+      "instances_per_identity": 4,
+      "lr": 0.00035,
+      "milestones": [
+        20,
+        36
+      ],
+      "num_workers": 0,
+      "optimizer": "adam",
+      "pin_memory": true,
+      "seed": 2027,
+      "warmup_epochs": 6,
+      "warmup_start_lr": 3.5e-05,
+      "weight_decay": 0.0005
+    }
+  },
+  "global_only": {
+    "augmentation": {
+      "horizontal_flip_p": 0.5,
+      "pad": 10,
+      "random_erasing_p": 0.5,
+      "random_erasing_ratio": [
+        0.3,
+        3.3
+      ],
+      "random_erasing_scale": [
+        0.02,
+        0.4
+      ],
+      "rotation_deg": 0
+    },
+    "dataset": {
+      "name": "market1501",
+      "protocol": "auto",
+      "root": "SET_BY_COMMAND_LINE"
+    },
+    "eval": {
+      "batch_size": 32,
+      "max_rank": 50,
+      "num_workers": 0,
+      "pin_memory": true,
+      "reranking": false
+    },
+    "loss": {
+      "agreement_temperature": 2.0,
+      "label_smoothing": 0.1,
+      "lambda_div": 0.01,
+      "lambda_fused": 1.0,
+      "lambda_gp": 0.1,
+      "lambda_part": 0.25,
+      "lambda_token": 0.5,
+      "triplet": {
+        "margin": 0.3,
+        "type": "margin_batch_hard"
+      }
+    },
+    "model": {
+      "anatomy": {
+        "global_context_aggregation": true,
+        "global_context_refinement": true,
+        "high_resolution": true,
+        "highres_dim": 512,
+        "mask_resize": "legacy",
+        "token_supervision_stop_gradient": true
+      },
+      "backbone": "resnet50",
+      "dropout": 0.1,
+      "ffn_hidden_dim": 2048,
+      "fusion": {
+        "alpha_max": 0.5,
+        "diagnostic_part_scale": 0.25,
+        "global_anchored_residual": true,
+        "init_logit": -4.0,
+        "orthogonalize": true
+      },
+      "global": {
+        "pooling": "gem3",
+        "se": false
+      },
+      "head_dim": 64,
+      "imagenet_pretrained": true,
+      "input_height": 256,
+      "input_width": 128,
+      "min_feature_cells": 1,
+      "name": "aarl_reid",
+      "num_heads": 8,
+      "part_dim": 512,
+      "resnet_variant": "dinov3_vitb16_frozen_p13"
+    },
+    "parser": {
+      "allow_unit_confidence": false,
+      "cache_root": null,
+      "confidence_root": null,
+      "source_schema": "seven_part"
+    },
+    "project": {
+      "name": "AARL-ReID"
+    },
+    "revision_p13": {
+      "arm": "global_only",
+      "block_indices": [
+        5,
+        11
+      ],
+      "frozen_encoder": false,
+      "pretraining": {
+        "hub_name": "dinov3_vitb16",
+        "source_files": 172,
+        "source_python_sha256": "2b8aa6b99e3a9bc13d2bb92a9b50b67c8606e36da6649c048f7955420a186c5c",
+        "weights_sha256": "73cec8be7427c8655ceced13ce62f6e20a1fa90d1b4d4a550df17a1144081a7c"
+      },
+      "protocol_sha256": "SET_BY_RUN",
+      "scope": "official_train_fixed_final_epoch",
+      "stage": "A0",
+      "tail_blocks": 8
+    },
+    "revision_p14": {
+      "reference_results_sha256": "e5cabe2e9f2d10a01b45e42641ce4a2d20abd76454a48bb0035ad93140470d67",
+      "scope": "official_train_fixed_final_epoch",
+      "tail_blocks": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "revision_p15": {
+      "arm": "global_only",
+      "fixed_alpha": null,
+      "reference_results_sha256": "ba05b675c82713686549ae095052e8d95bd1166f7f92759d23f95ea0546ee0b4",
+      "scope": "official_train_fixed_final_epoch"
+    },
+    "revision_p16": {
+      "arm": "global_only",
+      "epochs": 60,
+      "protocol_sha256": "SET_BY_RUN",
+      "reference_results_sha256": "2533f63da7eac042d3fc62c8a8665ee2dee4ae634fed0eff5bb55f0ea087140d",
+      "scope": "official_train_fixed_final_epoch"
+    },
+    "revision_p18": {
+      "arm": "global_only",
+      "epochs": 60,
+      "protocol_sha256": "SET_BY_RUN",
+      "reference_results_sha256": "c6ea4b93fc2ea34e8c51747de5cfdc575b99065d10778609c7fb1812e0479dd5",
+      "scope": "official_train_fixed_final_epoch"
+    },
+    "train": {
+      "amp": true,
+      "deterministic": true,
+      "encoder_lr_scale": 0.1,
+      "epoch_seed_reset": true,
+      "epochs": 60,
+      "gamma": 0.1,
+      "identities_per_batch": 16,
+      "instances_per_identity": 4,
+      "lr": 0.00035,
+      "milestones": [
+        20,
+        36
+      ],
+      "num_workers": 0,
+      "optimizer": "adam",
+      "pin_memory": true,
+      "seed": 2027,
+      "warmup_epochs": 6,
+      "warmup_start_lr": 3.5e-05,
+      "weight_decay": 0.0005
+    }
+  }
+}
